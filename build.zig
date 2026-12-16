@@ -239,7 +239,7 @@ fn collectPikFiles(
     dir_path: []const u8,
 ) !void {
     const io = b.graph.io;
-    const dir = try std.Io.Dir.cwd().openDir(io, dir_path, .{ .iterate = true });
+    const dir = try b.root.openDir(io, dir_path, .{ .iterate = true });
     defer dir.close(io);
 
     var iter = dir.iterate();
